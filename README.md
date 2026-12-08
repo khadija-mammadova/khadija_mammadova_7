@@ -41,7 +41,7 @@ All page, stylesheet, script, and image links are relative (for example, `./asse
 
 ## Personalize
 
-- In `assets/js/components.js`, replace `GITHUB_URL` with the GitHub profile or repository URL you want the icon to open.
+- In `assets/js/components.js`, update `GITHUB_URL` if you want the shared GitHub icon to point somewhere other than this portfolio repository.
 - Update the page copy, project descriptions, and image alt text as your portfolio evolves.
 - The project video links are set in `projects.html`; replace them if you publish updated videos.
 - Keep supplied images in `images/`, or update the relative image paths if you rename them.

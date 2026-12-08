@@ -1,4 +1,4 @@
-const GITHUB_URL = "https://github.com/";
+const GITHUB_URL = "https://github.com/khadija-mammadova/khadija_mammadova_7";
 
 const headerContainer = document.querySelector("[data-site-header]");
 const footerContainer = document.querySelector("[data-site-footer]");
