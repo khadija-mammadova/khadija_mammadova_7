@@ -1,41 +1,16 @@
+import {
+  correctAnswers,
+  portfolioFrames,
+  progressKey,
+  retryGuidance,
+  sceneExplanations,
+  sceneNames,
+  sessionProgressKey
+} from "./final-cut-data.js";
+
 const finalCut = document.querySelector("[data-screening-room]");
 
 if (finalCut) {
-  const progressKey = "khadija-final-cut-progress-v1";
-  const sessionProgressKey = `${progressKey}-session`;
-  const sceneNames = ["signal", "bay", "color"];
-  const savedFrames = [
-    {
-      title: "A little world in the making",
-      project: "Project 1 · Minecraft",
-      image: "./images/minecraft-project.webp",
-      imageAlt: "A Minecraft house built from stone and timber beside a garden",
-      link: "https://youtu.be/cS_WJM3nqYg?si=HqEYfz75KNwiB-9G",
-      note: "Add your detail: what did you design or learn while building this world?"
-    },
-    {
-      title: "Build, test, adjust",
-      project: "Robotics project",
-      image: "./images/Project3 photo.jpeg",
-      imageAlt: "A small programmable robotics vehicle on a work table beside a laptop",
-      link: "https://youtube.com/watch?v=b5RCqQ4oyiA&si=9LDdxBW4p4OLybft",
-      note: "Testing detail to add: what did you try, what went wrong, and what adjustment helped?"
-    },
-    {
-      title: "Hour of Code",
-      project: "AI learning activity",
-      image: "./images/Project 2 photo.jpeg",
-      imageAlt: "A group of young learners holding certificates after an AI-themed activity",
-      link: "https://youtube.com/watch?v=thGcizlrxiU&si=lkyNoaYHml2lD8ZD",
-      note: "Experience detail to add: what was your role, and what concept or activity did you share?"
-    }
-  ];
-  const sceneExplanations = [
-    "That’s it: 3, 6, 12, 24, 48. Each reading doubles, so the missing value is 24.",
-    "That’s it: light can travel through a vacuum. Sound needs a medium, so the bang cannot reach the camera directly through empty space.",
-    "That’s it: on this indicator strip, pink is acidic and green is near-neutral, so the pH decreased."
-  ];
-
   const scenes = Array.from(finalCut.querySelectorAll("[data-scene]"));
   const frameSlots = Array.from(finalCut.querySelectorAll("[data-frame]"));
   const welcome = finalCut.querySelector(".booth-welcome");
@@ -214,7 +189,7 @@ if (finalCut) {
         scene.querySelector(".scene-freeze").hidden = false;
         const solvedEvidence = scene.querySelector("[data-signal-restored], [data-physics-restored], [data-chemistry-restored]");
         if (solvedEvidence) solvedEvidence.hidden = false;
-        createFrameCard(savedFrames[index], index);
+        createFrameCard(portfolioFrames[index], index);
       } else {
         scene.querySelector(".scene-freeze").hidden = true;
       }
@@ -243,29 +218,17 @@ if (finalCut) {
 
     const sceneName = button.dataset.answer;
     const sceneIndex = sceneNames.indexOf(sceneName);
+    if (sceneIndex < 0 || (sceneIndex > 0 && !progress[sceneIndex - 1])) return;
     const scene = scenes[sceneIndex];
     const feedback = scene.querySelector(`[data-feedback="${sceneName}"]`);
-    const correctAnswers = { signal: "24", bay: "light", color: "decreased" };
-
     if (button.dataset.choice !== correctAnswers[sceneName]) {
-      const guidance = {
-        signal: "Not quite. Compare each reading with the one before it, then check the next change too. You can try again.",
-        bay: "Not quite. Think about which signal needs matter between its source and the camera. You can try again.",
-        color: "Not quite. Compare the pink and green references on this strip, then choose again."
-      };
-      feedback.textContent = guidance[sceneName];
+      feedback.textContent = `Try again — ${retryGuidance[sceneName]}`;
       announcement.textContent = feedback.textContent;
       return;
     }
 
-    const explanations = {
-      signal: sceneExplanations[0],
-      bay: sceneExplanations[1],
-      color: sceneExplanations[2]
-    };
-
     progress[sceneIndex] = true;
-    feedback.textContent = explanations[sceneName];
+    feedback.textContent = sceneExplanations[sceneIndex];
 
     if (sceneName === "signal") finalCut.querySelector("[data-signal-restored]").hidden = false;
     if (sceneName === "bay") finalCut.querySelector("[data-physics-restored]").hidden = false;
@@ -276,13 +239,28 @@ if (finalCut) {
 
     const frame = frameSlots[sceneIndex];
     frame.classList.add("is-entering");
-    announcement.textContent = `${explanations[sceneName]} Portfolio frame added to the contact sheet.`;
+    announcement.textContent = `${sceneExplanations[sceneIndex]} Portfolio frame added to the contact sheet.`;
+    focusNextStep();
 
-    if (!reducedMotion.matches && sceneIndex < scenes.length - 1) {
+    if (!reducedMotion.matches) {
       window.setTimeout(() => {
-        scenes[sceneIndex + 1].scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 540);
+        const nextScene = scenes.find((item, index) => !progress[index]);
+        const destination = nextScene || contactSheet;
+        destination.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 350);
     }
+  }
+
+  function focusNextStep() {
+    const nextScene = scenes.find((item, index) => !progress[index]);
+    if (nextScene) {
+      const heading = nextScene.querySelector("h4");
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+      return;
+    }
+
+    replayButton.focus();
   }
 
   function enterBooth() {
@@ -298,9 +276,13 @@ if (finalCut) {
       player.hidden = false;
       updateProgress();
       storageNote.textContent = storageMessage;
-      announcement.textContent = "Screening room ready. Scene one: The Signal.";
-      player.querySelector("[data-scene]:not([hidden]) h4").setAttribute("tabindex", "-1");
-      player.querySelector("[data-scene]:not([hidden]) h4").focus();
+      const nextScene = scenes.find((item, index) => !progress[index]);
+      if (nextScene) {
+        announcement.textContent = `Screening room ready. Next up: ${nextScene.querySelector("h4").textContent}.`;
+      } else {
+        announcement.textContent = "All three reels are restored. The Behind the Scenes contact sheet is ready.";
+      }
+      focusNextStep();
     }, duration);
   }
 
@@ -352,8 +334,11 @@ if (finalCut) {
     });
     finalCut.querySelector("[data-signal-scrubber]").value = "2";
     updateSignalScrubber({ target: finalCut.querySelector("[data-signal-scrubber]") });
-    announcement.textContent = "Reels reset. Scene one: The Signal.";
     updateProgress();
+    announcement.textContent = "Reels reset. Scene one: The Signal.";
+    const heading = scenes[0].querySelector("h4");
+    heading.setAttribute("tabindex", "-1");
+    heading.focus();
     scenes[0].scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
   }
 

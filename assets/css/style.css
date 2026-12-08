@@ -2005,6 +2005,20 @@ h2 {
   display: none;
 }
 
+.cut-player :focus-visible {
+  outline: 3px solid #7555c9;
+  outline-offset: 4px;
+}
+
+.cut-player h4:focus-visible,
+.contact-sheet-heading h3:focus-visible {
+  border-radius: 3px;
+}
+
+.cut-player summary:focus-visible {
+  border-radius: 3px;
+}
+
 .scene-heading {
   max-width: 650px;
 }
@@ -2229,7 +2243,12 @@ h2 {
 .scene-feedback {
   min-height: 0;
   margin: 10px 0 0;
-  color: #4b3b76;
+  padding: 8px 10px;
+  border: 1px solid #bcb2d5;
+  border-left: 4px solid #65518f;
+  border-radius: 6px;
+  background: #f0edf5;
+  color: #332b43;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.55;
@@ -3062,5 +3081,9 @@ h2 {
   .contact-sheet.is-complete::before,
   .contact-sheet.is-complete .contact-sheet-heading h3 {
     animation: none !important;
+  }
+
+  .cut-scene.is-solved .scene-freeze:not([hidden]) {
+    opacity: 0;
   }
 }

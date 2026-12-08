@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="./assets/css/style.css">
     <script src="./assets/js/components.js" defer></script>
     <script src="./assets/js/main.js" defer></script>
-    <script src="./assets/js/final-cut.js" defer></script>
+    <script type="module" src="./assets/js/final-cut.js"></script>
   </head>
   <body data-page="about">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -73,7 +73,7 @@
             <div>
               <p class="credential-label">Campus &amp; community</p>
               <h3>Clubs and shared learning</h3>
-              <p>Photos capture a CineMates event, a campus club fair, and an AI-themed learning activity.</p>
+              <p>Photos capture a CineMates event, a campus club fair, and an Hour of Code learning activity.</p>
               <a class="credential-link" href="./memories.html#campus-moments">Browse campus memories <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -124,7 +124,7 @@
               </div>
               <div class="signal-evidence">
                 <div class="timeline-heading"><span>RECOVERED READINGS</span><span>SCRUB TO INSPECT</span></div>
-                <div class="film-timeline" aria-label="Radio signal timeline">
+                <div class="film-timeline" role="group" aria-label="Radio signal timeline">
                   <div class="timeline-beat" data-beat="0"><span>BEAT 01</span><strong>3</strong></div>
                   <div class="timeline-beat" data-beat="1"><span>BEAT 02</span><strong>6</strong></div>
                   <div class="timeline-beat" data-beat="2"><span>BEAT 03</span><strong>12</strong></div>
@@ -158,7 +158,7 @@
                 <p>An exterior camera floats in a vacuum. There’s no contact path to the beacon, yet the soundtrack includes a loud bang with the flash.</p>
               </div>
               <div class="bay-evidence">
-                <div class="bay-illustration" aria-label="An original diagram of a beacon and camera separated by vacuum">
+                <div class="bay-illustration" role="img" aria-label="An original diagram of a beacon and camera separated by vacuum">
                   <div class="beacon-device"><span class="beacon-light"></span><small>BEACON</small></div>
                   <div class="bay-space">
                     <span class="signal-path light-path" data-layer-row="light"><i></i><b>LIGHT</b></span>
@@ -167,7 +167,7 @@
                   </div>
                   <div class="camera-device"><span class="camera-lens"></span><small>CAMERA</small></div>
                 </div>
-                <div class="layer-toggles" aria-label="Toggle signal layers">
+                <div class="layer-toggles" role="group" aria-label="Toggle signal layers">
                   <button type="button" data-layer-toggle="light" aria-pressed="true"><span class="layer-dot light-dot"></span>Light layer <span class="layer-state">On</span></button>
                   <button type="button" data-layer-toggle="sound" aria-pressed="true"><span class="layer-dot sound-dot"></span>Sound layer <span class="layer-state">On</span></button>
                 </div>
@@ -193,12 +193,12 @@
                 <p>Both takes start with a green indicator strip. The selected take ends pink. Compare the prop lab swatches before approving the cut.</p>
               </div>
               <div class="color-evidence">
-                <div class="take-comparison" aria-label="Compare the first take with the selected take">
+                <div class="take-comparison" role="group" aria-label="Compare the first take with the selected take">
                   <div class="take-card"><span>TAKE A · START</span><i class="indicator-swatch swatch-green"></i><strong>GREEN</strong><small>Near-neutral</small></div>
                   <span class="take-arrow" aria-hidden="true">→</span>
                   <div class="take-card take-selected"><span>TAKE B · SELECTED</span><i class="indicator-swatch swatch-pink"></i><strong>PINK</strong><small>Compare to references</small></div>
                 </div>
-                <div class="reference-swatches" aria-label="Prop lab indicator reference swatches">
+                <div class="reference-swatches" role="group" aria-label="Prop lab indicator reference swatches">
                   <p>PROP LAB REFERENCE <span>·</span> THIS INDICATOR STRIP</p>
                   <div class="swatch-list">
                     <span><i class="indicator-swatch swatch-pink"></i><b>Pink</b><small>Acidic</small></span>
@@ -225,7 +225,7 @@
               <div class="contact-sheet-heading">
                 <div>
                   <p class="player-label">THE EVIDENCE ROLL</p>
-                  <h3 id="contact-sheet-title">Frames as they’re restored</h3>
+                  <h3 id="contact-sheet-title" tabindex="-1">Frames as they’re restored</h3>
                 </div>
                 <button class="replay-button" type="button" data-replay hidden>Replay</button>
               </div>
@@ -238,7 +238,7 @@
           </div>
           <p class="screen-reader-only" data-game-announcement role="status" aria-live="polite"></p>
         </div>
-        <p class="cut-footnote">All claims are checked against the evidence shown here. No score, timer, or sound—just the cut, the clues, and your eye for detail.</p>
+        <p class="cut-footnote">Keyboard: Tab to move, Enter or Space to activate buttons and hints, and arrow keys to scrub the timeline. No score, timer, or sound—just the cut, the clues, and your eye for detail.</p>
       </section>
 
       <section class="page-cta reveal">
