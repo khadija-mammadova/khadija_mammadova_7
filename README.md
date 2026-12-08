@@ -9,6 +9,7 @@ A small, multi-page portfolio built with plain HTML, CSS, and vanilla JavaScript
 ├── index.html              # Home
 ├── about.html              # About
 ├── projects.html           # Projects and activities
+├── game.html               # THE FINAL CUT interactive game
 ├── memories.html           # Campus, personal, and course memories
 ├── assets/
 │   ├── css/style.css       # Shared layout, components, and responsive styles
@@ -16,13 +17,13 @@ A small, multi-page portfolio built with plain HTML, CSS, and vanilla JavaScript
 │       ├── components.js   # Shared navigation and footer
 │       ├── main.js         # Mobile menu and optional motion
 │       ├── final-cut-data.js # Scene answers, project links, images, and captions
-│       └── final-cut.js    # About-page puzzle flow and progress
+│       └── final-cut.js    # Game puzzle flow and progress
 └── images/                 # Supplied photos (minecraft-project.webp is the renamed WebP)
 ```
 
 ## Preview locally
 
-Serve this folder with any static file server (the About page uses native JavaScript modules, which browsers do not load from `file://`). For example, if Python is installed:
+Serve this folder with any static file server (the game page uses native JavaScript modules, which browsers do not load from `file://`). For example, if Python is installed:
 
 ```sh
 python -m http.server 8000
@@ -52,11 +53,11 @@ The site includes a keyboard skip link, visible focus styles, responsive navigat
 
 ## THE FINAL CUT
 
-The About page includes an optional, no-audio continuity puzzle. It saves solved reels in local browser storage when available, falls back to tab storage, and remains playable for the current visit if storage is blocked. Replay clears the saved puzzle progress.
+The standalone `game.html` page includes an optional, no-audio continuity puzzle. It saves solved reels in local browser storage when available, falls back to tab storage, and remains playable for the current visit if storage is blocked. Replay clears the saved puzzle progress.
 
 To update the game later:
 
-- Edit the scene wording, evidence, choices, and hints in the three `<article data-scene>` sections in `about.html`.
+- Edit the scene wording, evidence, choices, and hints in the three `<article data-scene>` sections in `game.html`.
 - Edit each contact-sheet image path, project link, title, alt text, and personal contribution caption in `assets/js/final-cut-data.js`. The `note` text is intentionally a prompt until you add your own verified contribution or learning detail.
-- Replace image files in `images/` and update their paths in `final-cut-data.js` (and `about.html` where the same photo is used).
+- Replace image files in `images/` and update their paths in `final-cut-data.js` (and `game.html` where the same photo is used).
 - Update answers and explanatory/retry feedback in `assets/js/final-cut-data.js` if you change a scene’s evidence or choices.

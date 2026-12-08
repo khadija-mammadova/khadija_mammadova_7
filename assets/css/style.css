@@ -1670,7 +1670,7 @@ h2 {
   color: #c4b5ee;
 }
 
-.cut-heading h2 {
+.cut-heading h1 {
   display: inline-block;
   margin: 0;
   padding: 3px 14px 5px 0;
@@ -2876,7 +2876,7 @@ h2 {
     margin-bottom: 24px;
   }
 
-  .cut-heading h2 {
+  .cut-heading h1 {
     font-size: clamp(35px, 10vw, 53px);
   }
 
@@ -3060,9 +3060,6 @@ h2 {
     font-size: 19px;
   }
 
-  .about-cut .page-cta {
-    padding-inline: 20px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

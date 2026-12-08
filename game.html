@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1b25">
+    <meta name="description" content="Play THE FINAL CUT: three evidence-based puzzles in Khadija’s portfolio screening room.">
+    <title>THE FINAL CUT | Khadija</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="./assets/js/components.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+    <script type="module" src="./assets/js/final-cut.js"></script>
+  </head>
+  <body data-page="game">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div data-site-header></div>
+    <main id="main" class="page-shell inner-page">
+      <section class="about-cut section-space" id="the-final-cut" aria-labelledby="final-cut-title">
+        <div class="cut-heading reveal">
+          <p class="eyebrow">A small interactive intermission</p>
+          <h1 id="final-cut-title">THE FINAL CUT</h1>
+          <p class="cut-subtitle">Three scenes. Three impossible claims. Find the evidence.</p>
+          <p class="cut-context">You’re the continuity editor on an unfinished sci-fi mystery. The screening room is almost ready, but three details don’t line up. Check the evidence, restore each reel, and collect a real project frame for the contact sheet.</p>
+        </div>
+
+        <div class="screening-room" data-screening-room>
+          <div class="booth-door" data-booth-door aria-hidden="true">
+            <div class="booth-door-glow"></div>
+            <div class="booth-door-panel"><span>SCREENING ROOM</span></div>
+            <div class="booth-door-opening"></div>
+            <div class="booth-projector-light"></div>
+            <div class="booth-sill"></div>
+          </div>
+          <div class="booth-welcome">
+            <span class="room-status"><span aria-hidden="true"></span> PROJECTION BOOTH · AFTER HOURS</span>
+            <p class="booth-kicker">The print has a few continuity errors.</p>
+            <h3>Ready to check the cut?</h3>
+            <p>Take a seat at the editing bench. No film knowledge needed—just a little curiosity.</p>
+            <button class="button button-projector" type="button" data-enter-booth>Enter the booth <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="cut-player" data-cut-player hidden>
+            <div class="player-topline">
+              <div>
+                <p class="player-label">CONTINUITY DESK <span aria-hidden="true">·</span> 16 MM PRINT</p>
+                <h3>Restore the evidence</h3>
+              </div>
+              <div class="reel-counter" aria-label="Reels restored">
+                <strong data-reel-count>0</strong><span>/3 reels restored</span>
+              </div>
+            </div>
+            <p class="storage-note" data-storage-note role="status">Progress saves on this device when browser storage is available.</p>
+
+            <article class="cut-scene" data-scene="0" aria-labelledby="signal-title">
+              <div class="scene-heading">
+                <p class="scene-kicker">SCENE 01 <span>·</span> MATH</p>
+                <h4 id="signal-title">THE SIGNAL</h4>
+                <p>A technician says the radio signal doubled every second. The recovered log ends at 48. One frame is missing.</p>
+              </div>
+              <div class="signal-evidence">
+                <div class="timeline-heading"><span>RECOVERED READINGS</span><span>SCRUB TO INSPECT</span></div>
+                <div class="film-timeline" role="group" aria-label="Radio signal timeline">
+                  <div class="timeline-beat" data-beat="0"><span>BEAT 01</span><strong>3</strong></div>
+                  <div class="timeline-beat" data-beat="1"><span>BEAT 02</span><strong>6</strong></div>
+                  <div class="timeline-beat" data-beat="2"><span>BEAT 03</span><strong>12</strong></div>
+                  <div class="timeline-beat timeline-missing" data-beat="3"><span>BEAT 04</span><strong>?</strong></div>
+                  <div class="timeline-beat" data-beat="4"><span>BEAT 05</span><strong>48</strong></div>
+                </div>
+                <label class="timeline-scrubber" for="signal-scrubber">
+                  <span>Scrub the timeline</span>
+                  <input id="signal-scrubber" type="range" min="0" max="4" value="2" data-signal-scrubber>
+                  <output data-signal-focus for="signal-scrubber">Beat 03 · 12 readings</output>
+                </label>
+                <p class="signal-restored" data-signal-restored hidden>RESTORED PRINT <strong>3 → 6 → 12 → 24 → 48</strong><span>Each reading is twice the one before it.</span></p>
+              </div>
+              <fieldset class="answer-picker">
+                <legend>What belongs in the missing frame?</legend>
+                <div class="answer-options">
+                  <button type="button" data-answer="signal" data-choice="18">18</button>
+                  <button type="button" data-answer="signal" data-choice="24">24</button>
+                  <button type="button" data-answer="signal" data-choice="36">36</button>
+                </div>
+              </fieldset>
+              <details class="scene-hint"><summary>Need a hint?</summary><p>Check how each number changes into the next. The same operation should take 12 to the missing reading and that reading to 48.</p></details>
+              <p class="scene-feedback" data-feedback="signal" role="status" aria-live="polite"></p>
+              <div class="scene-freeze" aria-hidden="true"><span>FRAME RESTORED</span></div>
+            </article>
+
+            <article class="cut-scene" data-scene="1" aria-labelledby="bay-title" hidden>
+              <div class="scene-heading">
+                <p class="scene-kicker">SCENE 02 <span>·</span> PHYSICS</p>
+                <h4 id="bay-title">THE SILENT BAY</h4>
+                <p>An exterior camera floats in a vacuum. There’s no contact path to the beacon, yet the soundtrack includes a loud bang with the flash.</p>
+              </div>
+              <div class="bay-evidence">
+                <div class="bay-illustration" role="img" aria-label="An original diagram of a beacon and camera separated by vacuum">
+                  <div class="beacon-device"><span class="beacon-light"></span><small>BEACON</small></div>
+                  <div class="bay-space">
+                    <span class="signal-path light-path" data-layer-row="light"><i></i><b>LIGHT</b></span>
+                    <span class="signal-path sound-path" data-layer-row="sound"><i></i><b>SOUND</b></span>
+                    <span class="vacuum-label">VACUUM · NO CONTACT PATH</span>
+                  </div>
+                  <div class="camera-device"><span class="camera-lens"></span><small>CAMERA</small></div>
+                </div>
+                <div class="layer-toggles" role="group" aria-label="Toggle signal layers">
+                  <button type="button" data-layer-toggle="light" aria-pressed="true"><span class="layer-dot light-dot"></span>Light layer <span class="layer-state">On</span></button>
+                  <button type="button" data-layer-toggle="sound" aria-pressed="true"><span class="layer-dot sound-dot"></span>Sound layer <span class="layer-state">On</span></button>
+                </div>
+                <p class="layer-instruction">Toggle each layer to inspect the shot. Which signal can travel directly through the vacuum to the camera?</p>
+                <p class="physics-restored" data-physics-restored hidden>LIGHT TRAVELS THROUGH A VACUUM. SOUND NEEDS A MEDIUM.</p>
+              </div>
+              <fieldset class="answer-picker">
+                <legend>Which signal reaches the camera?</legend>
+                <div class="answer-options answer-options-text">
+                  <button type="button" data-answer="bay" data-choice="light">Light</button>
+                  <button type="button" data-answer="bay" data-choice="sound">Sound</button>
+                </div>
+              </fieldset>
+              <details class="scene-hint"><summary>Need a hint?</summary><p>Space is a vacuum. Which kind of wave can travel without particles between its source and the camera?</p></details>
+              <p class="scene-feedback" data-feedback="bay" role="status" aria-live="polite"></p>
+              <div class="scene-freeze" aria-hidden="true"><span>FRAME RESTORED</span></div>
+            </article>
+
+            <article class="cut-scene" data-scene="2" aria-labelledby="color-title" hidden>
+              <div class="scene-heading">
+                <p class="scene-kicker">SCENE 03 <span>·</span> CHEMISTRY</p>
+                <h4 id="color-title">THE COLOR CUT</h4>
+                <p>Both takes start with a green indicator strip. The selected take ends pink. Compare the prop lab swatches before approving the cut.</p>
+              </div>
+              <div class="color-evidence">
+                <div class="take-comparison" role="group" aria-label="Compare the first take with the selected take">
+                  <div class="take-card"><span>TAKE A · START</span><i class="indicator-swatch swatch-green"></i><strong>GREEN</strong><small>Near-neutral</small></div>
+                  <span class="take-arrow" aria-hidden="true">→</span>
+                  <div class="take-card take-selected"><span>TAKE B · SELECTED</span><i class="indicator-swatch swatch-pink"></i><strong>PINK</strong><small>Compare to references</small></div>
+                </div>
+                <div class="reference-swatches" role="group" aria-label="Prop lab indicator reference swatches">
+                  <p>PROP LAB REFERENCE <span>·</span> THIS INDICATOR STRIP</p>
+                  <div class="swatch-list">
+                    <span><i class="indicator-swatch swatch-pink"></i><b>Pink</b><small>Acidic</small></span>
+                    <span><i class="indicator-swatch swatch-green"></i><b>Green</b><small>Near-neutral</small></span>
+                    <span><i class="indicator-swatch swatch-blue"></i><b>Blue</b><small>Basic</small></span>
+                  </div>
+                </div>
+                <p class="chemistry-restored" data-chemistry-restored hidden>PINK ON THIS STRIP MEANS LOWER pH.</p>
+              </div>
+              <fieldset class="answer-picker">
+                <legend>How did the pH change from the green start to the pink take?</legend>
+                <div class="answer-options answer-options-text">
+                  <button type="button" data-answer="color" data-choice="decreased">It decreased</button>
+                  <button type="button" data-answer="color" data-choice="same">It stayed the same</button>
+                  <button type="button" data-answer="color" data-choice="increased">It increased</button>
+                </div>
+              </fieldset>
+              <details class="scene-hint"><summary>Need a hint?</summary><p>Use the reference swatches for this particular strip: pink is acidic and green is near-neutral. Which side of the pH scale is lower?</p></details>
+              <p class="scene-feedback" data-feedback="color" role="status" aria-live="polite"></p>
+              <div class="scene-freeze" aria-hidden="true"><span>FRAME RESTORED</span></div>
+            </article>
+
+            <section class="contact-sheet" data-contact-sheet aria-labelledby="contact-sheet-title">
+              <div class="contact-sheet-heading">
+                <div>
+                  <p class="player-label">THE EVIDENCE ROLL</p>
+                  <h3 id="contact-sheet-title" tabindex="-1">Frames as they’re restored</h3>
+                </div>
+                <button class="replay-button" type="button" data-replay hidden>Replay</button>
+              </div>
+              <div class="contact-sheet-grid">
+                <article class="contact-frame contact-frame-one" data-frame="0"><p class="frame-locked">FRAME 01 <span>· LOCKED</span></p></article>
+                <article class="contact-frame contact-frame-two" data-frame="1"><p class="frame-locked">FRAME 02 <span>· LOCKED</span></p></article>
+                <article class="contact-frame contact-frame-three" data-frame="2"><p class="frame-locked">FRAME 03 <span>· LOCKED</span></p></article>
+              </div>
+            </section>
+          </div>
+          <p class="screen-reader-only" data-game-announcement role="status" aria-live="polite"></p>
+        </div>
+        <p class="cut-footnote">Keyboard: Tab to move, Enter or Space to activate buttons and hints, and arrow keys to scrub the timeline. No score, timer, or sound—just the cut, the clues, and your eye for detail.</p>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

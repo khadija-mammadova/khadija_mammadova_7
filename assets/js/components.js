@@ -9,6 +9,7 @@ if (headerContainer) {
     { page: "home", href: "./index.html", label: "Home" },
     { page: "projects", href: "./projects.html", label: "Projects" },
     { page: "about", href: "./about.html", label: "About" },
+    { page: "game", href: "./game.html", label: "Game" },
     { page: "memories", href: "./memories.html", label: "Memories" },
   ];
 
