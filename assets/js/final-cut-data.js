@@ -19,12 +19,12 @@ export const sceneExplanations = [
 
 export const portfolioFrames = [
   {
-    title: "A little world in the making",
-    project: "Project 1 · Minecraft",
-    image: "./images/minecraft-project.webp",
-    imageAlt: "A Minecraft house built from stone and timber beside a garden",
+    title: "Logic Gates",
+    project: "Project 1 · Logic Gates",
+    image: "./images/logic-gates-breadboard.jpg",
+    imageAlt: "A breadboard setup with jumper wires and a lit LED for the Logic Gates project",
     link: "https://youtu.be/cS_WJM3nqYg?si=HqEYfz75KNwiB-9G",
-    note: "Add your detail: what did you design or learn while building this world?"
+    note: "Add your detail: which logic-gate circuit did you build, and what did you learn while testing it?"
   },
   {
     title: "Build, test, adjust",
