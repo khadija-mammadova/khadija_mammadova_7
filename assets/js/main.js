@@ -22,7 +22,10 @@ function setupMobileNavigation() {
 
 function setupRevealMotion() {
   const revealItems = document.querySelectorAll(".reveal");
-  if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) return;
+  if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+    return;
+  }
 
   const observer = new IntersectionObserver((entries, activeObserver) => {
     entries.forEach((entry) => {

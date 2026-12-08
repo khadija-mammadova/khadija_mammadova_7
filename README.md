@@ -14,7 +14,8 @@ A small, multi-page portfolio built with plain HTML, CSS, and vanilla JavaScript
 │   ├── css/style.css       # Shared layout, components, and responsive styles
 │   └── js/
 │       ├── components.js   # Shared navigation and footer
-│       └── main.js         # Mobile menu and optional motion
+│       ├── main.js         # Mobile menu and optional motion
+│       └── final-cut.js    # About-page continuity-editor puzzle
 └── images/                 # Supplied photos (minecraft-project.webp is the renamed WebP)
 ```
 
@@ -42,7 +43,12 @@ All page, stylesheet, script, and image links are relative (for example, `./asse
 - Update the page copy, project descriptions, and image alt text as your portfolio evolves.
 - The project video links are set in `projects.html`; replace them if you publish updated videos.
 - Keep supplied images in `images/`, or update the relative image paths if you rename them.
+- In `about.html`, replace the clearly marked study-program and project-experience prompts with verified details when ready.
 
 ## Accessibility and motion
 
 The site includes a keyboard skip link, visible focus styles, responsive navigation with ARIA state, descriptive image text, and a reduced-motion mode. Card tilt and scroll reveals are small, dependency-free enhancements; they are disabled when reduced motion is requested, and tilt is only enabled for fine-pointer devices.
+
+## THE FINAL CUT
+
+The About page includes an optional, no-audio continuity puzzle. It saves solved reels in local browser storage when available, falls back to tab storage, and remains playable for the current visit if storage is blocked. Replay clears the saved puzzle progress.
