@@ -12,9 +12,9 @@ export const retryGuidance = {
   color: "Compare the pink and green references on this strip, then choose again."
 };
 export const sceneExplanations = [
-  "Evidence confirmed — 3, 6, 12, 24, 48. Each reading doubles, so the missing value is 24.",
-  "Evidence confirmed — light can travel through a vacuum. Sound needs a medium, so the bang cannot reach the camera directly through empty space.",
-  "Evidence confirmed — on this indicator strip, pink is acidic and green is near-neutral, so the pH decreased."
+  "Sequence restored — 3, 6, 12, 24, 48. Each reading doubles, so the missing value is 24.",
+  "Signal restored — light can travel through a vacuum. Sound needs a medium, so the bang cannot reach the camera directly through empty space.",
+  "Color match restored — on this indicator strip, pink is acidic and green is near-neutral, so the pH decreased."
 ];
 
 export const portfolioFrames = [
@@ -24,7 +24,7 @@ export const portfolioFrames = [
     image: "./images/logic-gates-breadboard.jpg",
     imageAlt: "A breadboard setup with jumper wires and a lit LED for the Logic Gates project",
     link: "https://youtu.be/cS_WJM3nqYg?si=HqEYfz75KNwiB-9G",
-    note: "Add your detail: which logic-gate circuit did you build, and what did you learn while testing it?"
+    note: "A breadboard Logic Gates project, documented in a hands-on demonstration."
   },
   {
     title: "Build, test, adjust",
@@ -32,7 +32,7 @@ export const portfolioFrames = [
     image: "./images/Project3 photo.jpeg",
     imageAlt: "A small programmable robotics vehicle on a work table beside a laptop",
     link: "https://youtube.com/watch?v=b5RCqQ4oyiA&si=9LDdxBW4p4OLybft",
-    note: "Testing detail to add: what did you try, what went wrong, and what adjustment helped?"
+    note: "A small programmable robot featured in a hands-on project session."
   },
   {
     title: "Hour of Code",
@@ -40,6 +40,6 @@ export const portfolioFrames = [
     image: "./images/Project 2 photo.jpeg",
     imageAlt: "A group of young learners holding certificates after a coding and technology activity",
     link: "https://youtube.com/watch?v=thGcizlrxiU&si=lkyNoaYHml2lD8ZD",
-    note: "Experience detail to add: what was your role, and what concept or activity did you share?"
+    note: "Young learners celebrate after taking part in a coding and technology activity."
   }
 ];

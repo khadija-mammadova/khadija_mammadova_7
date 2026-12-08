@@ -45,7 +45,7 @@ All page, stylesheet, script, and image links are relative (for example, `./asse
 - Update the page copy, project descriptions, and image alt text as your portfolio evolves.
 - The project video links are set in `projects.html`; replace them if you publish updated videos.
 - Keep supplied images in `images/`, or update the relative image paths if you rename them.
-- In `about.html`, replace the clearly marked study-program and project-experience prompts with verified details when ready.
+- Your education details are in `about.html`. Project-frame captions are in `assets/js/final-cut-data.js`.
 
 ## Accessibility and motion
 
@@ -58,6 +58,6 @@ The standalone `game.html` page includes an optional, no-audio continuity puzzle
 To update the game later:
 
 - Edit the scene wording, evidence, choices, and hints in the three `<article data-scene>` sections in `game.html`.
-- Edit each contact-sheet image path, project link, title, alt text, and personal contribution caption in `assets/js/final-cut-data.js`. The `note` text is intentionally a prompt until you add your own verified contribution or learning detail.
+- Edit each contact-sheet image path, project link, title, alt text, and caption in `assets/js/final-cut-data.js`. Keep captions accurate to your documented project work.
 - Replace image files in `images/` and update their paths in `final-cut-data.js` (and `game.html` where the same photo is used).
 - Update answers and explanatory/retry feedback in `assets/js/final-cut-data.js` if you change a scene’s evidence or choices.
