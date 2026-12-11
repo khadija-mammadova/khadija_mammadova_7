@@ -3,69 +3,104 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f6f0">
-    <meta name="description" content="Explore Khadija’s little block-built world, then open the chest to discover a few favorite things.">
-    <title>A Little Block-Built World | Khadija</title>
+    <meta name="theme-color" content="#172922">
+    <meta name="description" content="Explore a small 3D voxel world, step inside a cozy house, and open six chests of Khadija's favorites.">
+    <title>A Little World to Wander | Khadija</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./assets/css/voxel-world.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script>
+      window.addEventListener("error", (event) => {
+        if (event.target && event.target.tagName === "SCRIPT" && event.target.type === "module") {
+          const status = document.querySelector("[data-world-status]");
+          if (status) status.textContent = "The 3D engine could not load. Check your connection and reload; the rest of the site is still available.";
+        }
+      }, true);
+    </script>
     <script src="./assets/js/components.js" defer></script>
     <script src="./assets/js/main.js" defer></script>
     <script type="module" src="./assets/js/voxel-world.js"></script>
   </head>
-  <body data-page="game">
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body class="three-world-page" data-page="game">
+    <a class="skip-link" href="#main">Skip to game controls</a>
     <div data-site-header></div>
-    <main id="main" class="page-shell inner-page">
-      <header class="page-heading voxel-heading reveal">
-        <p class="eyebrow">A tiny place to wander</p>
-        <h1>A little block-built world<span class="accent-mark">.</span></h1>
-        <p>Wander through the meadow, step into the little wooden house, and see what’s tucked inside the chest.</p>
-      </header>
+    <main id="main" class="game-shell">
+      <section class="world-stage" aria-label="Interactive 3D voxel world">
+        <canvas class="world-canvas" data-world-canvas tabindex="0" aria-label="A 3D voxel world with a walkable character. Use the controls to explore, enter the house, and open chests.">
+          Your browser does not support the canvas needed for the 3D world.
+        </canvas>
 
-      <section class="voxel-game" data-voxel-game aria-label="Interactive block-built world">
-        <div class="world-frame">
-          <canvas class="voxel-canvas" data-world-canvas width="960" height="624" aria-label="A pixel-art meadow with trees, flowers, a path, and a wooden house. Walk through the open doorway to find a chest inside.">
-            Your browser does not support canvas. Use the site navigation to explore the rest of the portfolio.
-          </canvas>
-          <p class="world-status" data-world-status role="status" aria-live="polite">Use the direction buttons, Arrow keys, or WASD to explore. The chest is inside the wooden house.</p>
-        </div>
-
-        <div class="world-controls">
-          <fieldset class="move-controls">
-            <legend>Move around</legend>
-            <div class="direction-pad">
-              <button type="button" class="direction-button direction-up" data-move="up" aria-label="Move up">▲</button>
-              <button type="button" class="direction-button direction-left" data-move="left" aria-label="Move left">◄</button>
-              <button type="button" class="direction-button direction-down" data-move="down" aria-label="Move down">▼</button>
-              <button type="button" class="direction-button direction-right" data-move="right" aria-label="Move right">►</button>
+        <div class="world-hud" aria-label="World status">
+          <div class="world-title">
+            <span class="world-mark" aria-hidden="true">✦</span>
+            <div>
+              <p class="world-kicker">KHADIJA'S LITTLE WORLD</p>
+              <p class="world-location" data-location>THE MEADOW</p>
             </div>
-          </fieldset>
-          <button type="button" class="chest-action" data-chest-action aria-describedby="world-status" disabled>Open Chest</button>
-        </div>
-        <p class="world-help">Keyboard: Arrow keys or WASD to walk. When you’re beside the chest, press E, Enter, or Space to open it. On a touchscreen, press and hold a direction button.</p>
-      </section>
-
-      <dialog class="chest-dialog" data-chest-dialog aria-labelledby="chest-title">
-        <div class="chest-panel">
-          <div class="chest-panel-top">
-            <p class="chest-eyebrow">A little about me</p>
-            <button type="button" class="chest-close" data-chest-close aria-label="Close chest">Close</button>
           </div>
-          <h2 id="chest-title">Inside the chest</h2>
-          <p class="chest-hobby"><span>Hobby</span>Watching movies &amp; TV series</p>
-          <h3>Favorites for a movie night</h3>
-          <ul class="favorite-list">
-            <li>Game of Thrones</li>
-            <li>Breaking Bad</li>
-            <li>Stranger Things</li>
-            <li>Avengers</li>
-            <li>Interstellar</li>
-            <li>The Prestige</li>
-            <li>Inception</li>
-          </ul>
+          <div class="world-hint" data-world-hint>WASD / arrows to move <span aria-hidden="true">·</span> drag to look</div>
         </div>
-      </dialog>
+
+        <div class="world-status" data-world-status role="status" aria-live="polite">
+          Loading the world…
+        </div>
+
+        <div class="interaction-prompt" data-interaction-prompt aria-hidden="true"></div>
+        <div class="transition-screen" data-transition aria-hidden="true"></div>
+
+        <div class="entry-sequence" data-entry-sequence>
+          <div class="entry-copy">
+            <p class="entry-kicker">A SMALL WORLD TO WANDER</p>
+            <h1>Take the long way<br>through the meadow.</h1>
+            <p>Find the little house, meet the cat, and see what the six chests are keeping.</p>
+            <button type="button" class="entry-skip" data-skip-entry>Step into the world <span aria-hidden="true">↗</span></button>
+            <span class="entry-note">The world is ready. You can skip the short entrance whenever you like.</span>
+          </div>
+          <span class="entry-orb entry-orb-one" aria-hidden="true"></span>
+          <span class="entry-orb entry-orb-two" aria-hidden="true"></span>
+        </div>
+
+        <div class="world-controls" aria-label="Movement and interaction controls">
+          <div class="control-cluster">
+            <span class="controls-label">MOVE</span>
+            <div class="direction-pad" aria-label="Move the character">
+              <button type="button" class="direction-button direction-up" data-move="forward" aria-label="Move forward">▲</button>
+              <button type="button" class="direction-button direction-left" data-move="left" aria-label="Move left">◀</button>
+              <button type="button" class="direction-button direction-down" data-move="back" aria-label="Move backward">▼</button>
+              <button type="button" class="direction-button direction-right" data-move="right" aria-label="Move right">▶</button>
+            </div>
+          </div>
+          <div class="action-cluster">
+            <button type="button" class="world-action" data-interact disabled>Explore nearby</button>
+            <button type="button" class="world-action world-action-secondary" data-jump>Jump <kbd>Space</kbd></button>
+            <span class="controls-tip">Run with <kbd>Shift</kbd></span>
+          </div>
+        </div>
+
+        <div class="world-footer-note" aria-hidden="true">A quiet place to explore, at your own pace.</div>
+      </section>
     </main>
     <div data-site-footer></div>
+
+    <dialog class="inventory-dialog" data-inventory-dialog aria-labelledby="inventory-title" aria-describedby="inventory-description">
+      <article class="inventory-panel">
+        <header class="inventory-header">
+          <div>
+            <p class="inventory-eyebrow" data-inventory-eyebrow>CHEST</p>
+            <h2 id="inventory-title" data-inventory-title>Chest contents</h2>
+          </div>
+          <button type="button" class="inventory-close" data-inventory-close aria-label="Close chest">Close <span aria-hidden="true">×</span></button>
+        </header>
+        <p class="inventory-description" id="inventory-description" data-inventory-description></p>
+        <div class="inventory-content" data-inventory-content></div>
+      </article>
+    </dialog>
   </body>
 </html>
