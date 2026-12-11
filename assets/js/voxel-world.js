@@ -114,7 +114,13 @@ let playerBody;
 let playerFacing = 0;
 let cameraOrbit = 0;
 let cameraPitch = 0.28;
+let cameraFocus = new THREE.Vector3();
+let cameraInitialized = false;
+let velocityX = 0;
+let velocityZ = 0;
 let velocityY = 0;
+let grounded = true;
+let movementSpeed = 0;
 let nearbyInteraction = null;
 let lastInteraction = null;
 let lastInteractionType = null;
@@ -555,15 +561,13 @@ function createPlayer(scene) {
     const leg = addBox(playerBody, x, 0.15, 0, 0.24, 0.4, 0.28, "#594b42");
     legs.push(leg);
   });
-  worldAnimations.push((time) => {
-    if (reducedMotion) return;
-    if (heldDirections.size || keys.has("KeyW") || keys.has("ArrowUp") || keys.has("KeyS") || keys.has("ArrowDown")) {
-      legs[0].rotation.x = Math.sin(time * 10) * 0.36;
-      legs[1].rotation.x = -Math.sin(time * 10) * 0.36;
-    } else {
-      legs[0].rotation.x = 0;
-      legs[1].rotation.x = 0;
-    }
+  worldAnimations.push((time, delta) => {
+    const gait = reducedMotion ? 0 : Math.min(movementSpeed / 5.1, 1) * (grounded ? 0.36 : 0.12);
+    const stride = Math.sin(time * 10) * gait;
+    legs[0].rotation.x = THREE.MathUtils.damp(legs[0].rotation.x, grounded ? stride : 0.12, 12, delta);
+    legs[1].rotation.x = THREE.MathUtils.damp(legs[1].rotation.x, grounded ? -stride : -0.12, 12, delta);
+    const bob = grounded && movementSpeed > 0.15 && !reducedMotion ? Math.abs(Math.sin(time * 10)) * 0.035 : 0;
+    playerBody.position.y = THREE.MathUtils.damp(playerBody.position.y, bob, 14, delta);
   });
   player.traverse((object) => {
     if (object.isMesh) object.castShadow = true;
@@ -595,7 +599,11 @@ function setPlayerPosition(x, z, yaw = 0) {
   player.position.set(x, 0, z);
   player.rotation.y = yaw;
   playerFacing = yaw;
+  velocityX = 0;
+  velocityZ = 0;
   velocityY = 0;
+  grounded = true;
+  movementSpeed = 0;
 }
 
 function updateMovement(delta) {
@@ -605,33 +613,44 @@ function updateMovement(delta) {
   if (keys.has("KeyS") || keys.has("ArrowDown") || heldDirections.has("back")) forward -= 1;
   if (keys.has("KeyD") || keys.has("ArrowRight") || heldDirections.has("right")) side += 1;
   if (keys.has("KeyA") || keys.has("ArrowLeft") || heldDirections.has("left")) side -= 1;
-  const moving = forward !== 0 || side !== 0;
-
-  if (moving) {
-    const inputLength = Math.hypot(forward, side);
+  const inputLength = Math.hypot(forward, side);
+  if (inputLength > 0) {
     forward /= inputLength;
     side /= inputLength;
-    const speed = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? 8.2 : 5.1) * delta;
-    const moveX = side * speed;
-    const moveZ = -forward * speed;
-    const nextX = player.position.x + moveX;
-    const nextZ = player.position.z + moveZ;
-    const limits = activeWorld === worldStates.meadow ? 22 : 5.7;
+  }
+  const viewYaw = cameraOrbit;
+  const desiredSpeed = keys.has("ShiftLeft") || keys.has("ShiftRight") ? 8.2 : 5.1;
+  const targetVelocityX = (side * Math.cos(viewYaw) - forward * Math.sin(viewYaw)) * desiredSpeed;
+  const targetVelocityZ = (-side * Math.sin(viewYaw) - forward * Math.cos(viewYaw)) * desiredSpeed;
+  const acceleration = inputLength > 0 ? 18 : 24;
+  velocityX = THREE.MathUtils.damp(velocityX, targetVelocityX, acceleration, delta);
+  velocityZ = THREE.MathUtils.damp(velocityZ, targetVelocityZ, acceleration, delta);
+  movementSpeed = Math.hypot(velocityX, velocityZ);
 
-    if (Math.abs(nextX) < limits && !isBlocked(nextX, player.position.z, activeWorld.colliders)) {
-      player.position.x = nextX;
-    }
-    if (Math.abs(nextZ) < (activeWorld === worldStates.meadow ? 22 : 7.6) && !isBlocked(player.position.x, nextZ, activeWorld.colliders)) {
-      player.position.z = nextZ;
-    }
-    const targetFacing = Math.atan2(-moveX, -moveZ);
-    playerFacing = THREE.MathUtils.damp(playerFacing, targetFacing, 11, delta);
-    player.rotation.y = playerFacing;
+  const nextX = player.position.x + velocityX * delta;
+  const limits = activeWorld === worldStates.meadow ? 22 : 5.7;
+  if (Math.abs(nextX) < limits && !isBlocked(nextX, player.position.z, activeWorld.colliders)) {
+    player.position.x = nextX;
+  } else {
+    velocityX = 0;
+  }
+  const nextZ = player.position.z + velocityZ * delta;
+  if (Math.abs(nextZ) < (activeWorld === worldStates.meadow ? 22 : 7.6) && !isBlocked(player.position.x, nextZ, activeWorld.colliders)) {
+    player.position.z = nextZ;
+  } else {
+    velocityZ = 0;
   }
 
+  if (movementSpeed > 0.08) {
+    const targetFacing = Math.atan2(-velocityX, -velocityZ);
+    const angleDelta = THREE.MathUtils.euclideanModulo(targetFacing - playerFacing + Math.PI, Math.PI * 2) - Math.PI;
+    playerFacing += angleDelta * (1 - Math.exp(-12 * delta));
+    player.rotation.y = playerFacing;
+  }
   velocityY -= 18 * delta;
   player.position.y = Math.max(0, player.position.y + velocityY * delta);
-  if (player.position.y === 0) velocityY = 0;
+  grounded = player.position.y === 0;
+  if (grounded && velocityY < 0) velocityY = 0;
 }
 
 function getInteraction() {
@@ -739,6 +758,8 @@ function transitionTo(destination, door) {
     activeWorld.scene.add(player);
     locationLabel.textContent = activeWorld.name;
     worldAnimations = destination === "house" ? interiorAnimations : meadowAnimations;
+    cameraOrbit = destination === "house" ? Math.PI : 0;
+    cameraInitialized = false;
     setPlayerPosition(0, destination === "house" ? 4.35 : 1.7, destination === "house" ? Math.PI : 0);
     keys.clear();
     heldDirections.clear();
@@ -794,7 +815,7 @@ function updateInteraction() {
 }
 
 function updateCamera(delta) {
-  const orbit = player.rotation.y + cameraOrbit;
+  const orbit = cameraOrbit;
   const distance = 7.5;
   const horizontal = Math.cos(cameraPitch) * distance;
   const target = new THREE.Vector3(player.position.x, player.position.y + 1.12, player.position.z);
@@ -803,8 +824,14 @@ function updateCamera(delta) {
     player.position.y + 1.12 + Math.sin(cameraPitch) * distance,
     player.position.z + Math.cos(orbit) * horizontal,
   );
+  if (!cameraInitialized) {
+    camera.position.copy(desired);
+    cameraFocus.copy(target);
+    cameraInitialized = true;
+  }
   camera.position.lerp(desired, reducedMotion ? 1 : 1 - Math.exp(-5.5 * delta));
-  camera.lookAt(target);
+  cameraFocus.lerp(target, reducedMotion ? 1 : 1 - Math.exp(-8 * delta));
+  camera.lookAt(cameraFocus);
 }
 
 function animate() {
@@ -814,7 +841,7 @@ function animate() {
   if (!inventoryDialog.open && !transitionBusy) updateMovement(delta);
   updateInteraction();
   updateCamera(delta);
-  worldAnimations.forEach((animateWorldObject) => animateWorldObject(time));
+  worldAnimations.forEach((animateWorldObject) => animateWorldObject(time, delta));
   chestLids.forEach((chest) => {
     const targetAngle = chest.isOpen ? -1.08 : 0;
     chest.angle = reducedMotion ? targetAngle : THREE.MathUtils.damp(chest.angle, targetAngle, 8, delta);
@@ -831,7 +858,10 @@ function dismissEntry() {
 }
 
 function jump() {
-  if (player.position.y <= 0.001 && !inventoryDialog.open) velocityY = 7.2;
+  if (grounded && !inventoryDialog.open) {
+    grounded = false;
+    velocityY = 7.2;
+  }
 }
 
 function onKeyDown(event) {
